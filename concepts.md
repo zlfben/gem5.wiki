@@ -15,7 +15,7 @@ EnergyObject empowers SimObjects to take actions when receiving energy messages
 (such as power-on, power-off, back-up, etc.). The following picture shows the 
 inheritance diagram of SimObject.
 
-[[https://github.com/zlfben/gem5/blob/develop/docs/sim_object.jpeg]]
+![](https://github.com/zlfben/gem5/blob/develop/docs/sim_object.jpeg)
 
 ### Members
 |Member|Description|
@@ -29,7 +29,7 @@ inheritance diagram of SimObject.
 |setSimObject|Set owner for _seport and _meport, used at initialization stage. Not useful if not changing the structure of gem5-NVP.|
 |getSlaveEnergyPort|Get _seport. Not useful if not changing the structure of gem5-NVP.|
 |getMasterEnergyPort|Get _meport. Not useful if not changing the structure of gem5-NVP|
-|consumeEnergy|Tell EnergyMgmt (see below) that this SimObject has consume certain amount of energy. It is used differently in EnergyMgmt module, but users don't need to care about it if not changing the structure of gem5-NVP.|
+|consumeEnergy|Tell EnergyMgmt (see below) that this SimObject has consumed a certain amount of energy. It is used differently in EnergyMgmt module, but users don't need to care about it if not changing the structure of gem5-NVP.|
 |handleMsg|Method to specify actions taken when a certain energy message is received. For instance, volatile SimObjects need to erase their data in case of power off, but non-volatile SimObjects only need to deschedule their events. Need to be rewritten by child classes.|
 
 # Energy Ports
@@ -38,10 +38,10 @@ SimObjects (EnergyObjects) to communicate with each other. It is very
 similar to Port in the original gem5 (used by MemObjects to communicate 
 with each other). Energy Ports can be inter-connected, and 
 Energy Ports can send messages called EnergyMsg (see below) to 
-connected Energy Ports. Normally, EnergyMsgs sent by master port is used 
-to notify the slaves of state changes (power-on, power-off, back-up, etc) 
-of the whole system, while reverse ones is used to tell EnergyMgmt module 
-that the SimObject is consuming certain amount of energy in most time.
+connected Energy Ports. Normally, EnergyMsgs sent by master port are for 
+notifying the slaves of state changes (power-on, power-off, back-up, etc) 
+of the whole system, while reverse ones are for telling EnergyMgmt module 
+that the SimObject is consuming a certain amount of energy in most time.
 
 ### Types of Energy Ports
 There are two kinds of energy ports: master ports and slave ports. They can 
@@ -53,12 +53,12 @@ to one master port. Master port has an array of slave ports it is connected with
 and slave port saves the master port it is connected to.
 
 ### Messages Delivered by Energy Port
-Energy ports communicates with each other by sending a structure called EnergyMsg. 
+Energy ports communicate with each other by sending a structure called EnergyMsg. 
 ```C
 struct EnergyMsg
 {
-    int32_t type;
-    double value;
+  int32_t type;
+  double value;
 };
 ```
 This is a very simple data structure. "type" is used to determine which kind
@@ -99,7 +99,7 @@ SimObject that uses the master port while running.
 |harvest_module|The module that determines how the system harvests energy from energy profile. (See below)|
 |event_harvest|The event for energy harvesting. Happens per time unit.|
 |event_msg|The event for broadcasting EnergyMsgs to slaves.|
-|msg_togo|EnergyMsgs that are needed to broadcast to slaves at the current tick, which will handled by event_msg.|
+|msg_togo|EnergyMsgs that are needed to broadcast to slaves at the current tick, which will be handled by event_msg.|
 |path_energy_profile|The path to the energy profile.|
 
 ##### Interfaces
@@ -113,9 +113,9 @@ SimObject that uses the master port while running.
 |readEnergyProfile|The function to read data from energy profile. Called at initialization stage.|
 
 ### State Machine
-In most non-volatile system, there is a energy state machine to control the system's 
-power state. Gem5-NVP has a energy state machine object to control the system's state. 
-There is a base state machine class called "BaseEnergySM" defining the basic interface a 
+In most non-volatile system, there is an energy state machine to control the system's 
+power state. Gem5-NVP has an energy state machine object to control the system's state. 
+There is a base state machine class called "BaseEnergySM" defining the basic interface an 
 energy state machine should have. Users of gem5-NVP should over-write the interface 
 to achieve a custom state controller they want. An additional function is provided to 
 help the energy state machine to inform the system of state changes.
@@ -123,7 +123,7 @@ help the energy state machine to inform the system of state changes.
 void update(double _energy)
 ```
 This interface is used for the system to tell the energy state machine that the remaining 
-energy in the capacitor of the system has changed. Once the system harvests or consume some 
+energy in the capacitor of the system has changed. Once the system harvests or consumes some 
 energy, EnergyMgmt module will call this api to inform the state controller. Users should 
 rewrite this api in their derived state machine class. The state maintained in the object 
 may be changed or maintained according to the energy provided.
@@ -145,20 +145,20 @@ function of such energy state machine.
 ```C
 void SimpleEnergySM::update(double _energy)
 {
-    EnergyMsg msg;
-    msg.val = 0;
+  EnergyMsg msg;
+  msg.val = 0;
 
-    if (state == STATE_INIT) {
-        state = STATE_POWERON;
-    } else if (state == STATE_POWERON && _energy < 0) {
-        state = STATE_POWEROFF;
-        msg.type = MsgType ::POWEROFF;
-        broadcastMsg(msg);
-    } else if (state == STATE_POWEROFF && _energy > 0) {
-        state = STATE_POWERON;
-        msg.type = MsgType::POWERON;
-        broadcastMsg(msg);
-    }
+  if (state == STATE_INIT) {
+  state = STATE_POWERON;
+  } else if (state == STATE_POWERON && _energy < 0) {
+  state = STATE_POWEROFF;
+  msg.type = MsgType ::POWEROFF;
+  broadcastMsg(msg);
+  } else if (state == STATE_POWEROFF && _energy > 0) {
+  state = STATE_POWERON;
+  msg.type = MsgType::POWERON;
+  broadcastMsg(msg);
+  }
 }
 ```
 The derived class of the state machine is called "SimpleEnergySM" in code.
@@ -167,7 +167,7 @@ The derived class of the state machine is called "SimpleEnergySM" in code.
 Real-world systems have complicated energy harvest module, which includes voltage transform 
 module, rectification module, etc. Gem5-NVP does not care those complex part of energy flow. 
 It only receives energy profile which contains power amplitude at discrete time. The harvesting 
-module only need to tell how much energy can be harvested given one item in the energy profile. 
+module only needs to tell how much energy can be harvested given one item in the energy profile. 
 The following interface is what a user of gem5-NVP should understand.
 ```C
 double energy_harvest(double energy_harvested, double energy_remained)
@@ -182,7 +182,7 @@ named "SimpleHarvest". The "energy_harvest" method in it is shown below.
 ```C
 double SimpleHarvest::energy_harvest(double energy_harvested, double energy_remained)
 {
-    return energy_remained + energy_harvested;
+  return energy_remained + energy_harvested;
 }
 ```
 All the energy in the energy profile goes into the capacitor. Simple, isn't it? In real systems, 
@@ -199,7 +199,7 @@ There are some other concepts in gem5-NVP that is important.
 The state changes of the system is implemented through events. Once the state should be changed, the 
 energy state machine put a "state change" event at current tick through "broadcastMsg". Energy state-change
 event is designed to have lower priority than other events so that state changes happens after all other 
-events at current tick finish. In this way state changes would not happen inside one process and bring 
+events at current tick finish. In this way, state changes would not happen inside one process and bring 
 conflicts.
 ### Energy Profile
 Energy profile is a file that contains amplitude of external power source at discrete time points. All the 
@@ -217,7 +217,7 @@ code and use "DPRINTF" to print the outputs.
 #include "debug/EnergyMgmt.hh"
 
 ...
-    DPRINTF(EnergyMgmt, "Hello!\n");
+  DPRINTF(EnergyMgmt, "Hello!\n");
 ...
 
 ```
