@@ -24,9 +24,12 @@ and finally be able to use gem5-NVP to simulate energy-aware systems.
  * <a href="#Other-Concepts-Energy-Profile">Energy Profile</a>
  * <a href="#Other-Concepts-Debug-Flags">Debug Flags</a>
  * <a href="#Other-Concepts-Statisitcs-and-Traces">Statistics and Traces</a>
+* <a href="#Further-Reading">Further Reading<\a>
 
 <a name="Energy-Objects"/>
+
 # Energy Objects
+
 Energy Object (aka "EnergyObject" in code) is a class that has members and 
 interfaces related to energy behavior. EnergyObjects is implemented as one of 
 SimObject's parent class, because every "Object" can have energy behavior.
@@ -37,14 +40,18 @@ inheritance diagram of SimObject.
 [[images/sim_object.jpeg]]
 
 <a name="Energy-Objects-Members"/>
+
 ### Members
+
 |Member|Description|
 |:-|:-|
 |_seport|Slave Energy Port (see below) owned by the SimObject. It is used by the SimObject to connect energy management module as a consumer.|
 |_meport|Master Energy Port (see below) owned by the SimObject. Normally only EnergyMgmt (see below) uses that port.|
 
 <a name="Energy-Objects-Interfaces"/>
+
 ### Interfaces
+
 |Interface|Description|
 |:-|:-|
 |setSimObject|Set owner for _seport and _meport, used at initialization stage. Not useful if not changing the structure of gem5-NVP.|
@@ -54,7 +61,9 @@ inheritance diagram of SimObject.
 |handleMsg|Method to specify actions taken when a certain energy message is received. For instance, volatile SimObjects need to erase their data in case of power off, but non-volatile SimObjects only need to deschedule their events. Need to be rewritten by child classes.|
 
 <a name="Energy-Ports"/>
+
 # Energy Ports
+
 Energy Ports (aka "EnergyPort" in code) is a class that is used by 
 SimObjects (EnergyObjects) to communicate with each other. It is very 
 similar to Port in the original gem5 (used by MemObjects to communicate 
@@ -66,7 +75,9 @@ of the whole system, while reverse ones are for telling EnergyMgmt module
 that the SimObject is consuming a certain amount of energy in most time.
 
 <a name="Energy-Ports-Types-of-Energy-Ports"/>
+
 ### Types of Energy Ports
+
 There are two kinds of energy ports: master ports and slave ports. They can 
 be connected with each other (master-slave), but cannot be connected within 
 one kind (master-master, slave-slave). Functionally they have nearly no difference. 
@@ -76,7 +87,9 @@ to one master port. Master port has an array of slave ports it is connected with
 and slave port saves the master port it is connected to.
 
 <a name="Energy-Ports-Messages-Delivered-by-Energy-Port"/>
+
 ### Messages Delivered by Energy Port
+
 Energy ports communicate with each other by sending a structure called EnergyMsg. 
 ```C
 struct EnergyMsg
@@ -95,7 +108,9 @@ to send energy values. For example, it means how much energy a SimObject has
 consumed when type is equal to zero.
 
 <a name="Energy-Ports-How-to-Connect-Energy-Ports"/>
+
 ### How to Connect Energy Ports?
+
 The next thing we need to concern is that how we determine how those SimObjects 
 (with energy ports) is connected. This can be done in simulating scripts. 
 Gem5-NVP has a swig interface in python to connect two SimObjects' energy ports.
@@ -107,7 +122,9 @@ connectEnergyPorts(s1.getCCObject(), s2.getCCObject)
 The above code connects s1's master port with s2's slave port.
 
 <a name="Energy-Management-Module"/>
+
 # Energy Management Module
+
 Energy Management module (aka EnergyMgmt in code) is a new kind of SimObject in 
 gem5-NVP. Its function is to simulate the energy control module in real systems. 
 It is able to simulate energy harvesting, voltage detection, system state control, 
@@ -115,7 +132,9 @@ and a lot of other functions in real systems. Normally EnergyMgmt is the only
 SimObject that uses the master port while running.
 
 <a name="Energy-Management-Module-Members-and-Interfaces"/>
+
 ### Members and Interfaces
+
 ##### Members
 |Member|Description|
 |:-|:-|
@@ -140,7 +159,9 @@ SimObject that uses the master port while running.
 |readEnergyProfile|The function to read data from energy profile. Called at initialization stage.|
 
 <a name="Energy-Management-Module-State-Machine"/>
+
 ### State Machine
+
 In most non-volatile system, there is an energy state machine to control the system's 
 power state. Gem5-NVP has an energy state machine object to control the system's state. 
 There is a base state machine class called "BaseEnergySM" defining the basic interface an 
@@ -219,27 +240,40 @@ it is really hard to harvest more energy once there is abundant energy in the ca
 limitation can be described in the "energy_harvest" method.
 
 <a name="Energy-Management-Module-Python-Interfaces"/>
+
 ### Python Interfaces
+
 It is possible to control some of the behavior of EnergyMgmt module through python scripts as well as 
 arguments in shell command. The "Get Started" page provides some examples, and users can checkout 
 "configs/example/se_engy.py" to find out how to change the config in python script.
 
 <a name="Other-Concepts"/>
+
 # Other Concepts
+
 There are some other concepts in gem5-NVP that is important.
+
 <a name="Other-Concepts-Energy-Events"/>
+
 ### Energy Events
+
 The state changes of the system is implemented through events. Once the state should be changed, the 
 energy state machine put a "state change" event at current tick through "broadcastMsg". Energy state-change
 event is designed to have lower priority than other events so that state changes happens after all other 
 events at current tick finish. In this way, state changes would not happen inside one process and bring 
 conflicts.
+
 <a name="Other-Concepts-Energy-Profile"/>
+
 ### Energy Profile
+
 Energy profile is a file that contains amplitude of external power source at discrete time points. All the 
 values in the profile should be separated by line break or space.
+
 <a name="Other-Concepts-Debug-Flags"/>
+
 ### Debug Flags
+
 A new debug flag, "EnergyMgmt", is introduced into gem5 by gem5-NVP. Users can use the following command to 
 activate the debug flag:
 ```Bash
@@ -255,11 +289,16 @@ code and use "DPRINTF" to print the outputs.
 ...
 
 ```
+
 <a name="Other-Concepts-Statistics-and-Traces"/>
+
 ### Statistics and Traces
+
 TBD
 
+<a name="Further-Reading"/>
 # Further Reading
+
  - [Introduction to SimObject](http://gem5.org/SimObjects)
  - [Introduction to Mem System](http://gem5.org/Memory_System)
  - [Another Introduction to Mem System](http://gem5.org/General_Memory_System)
