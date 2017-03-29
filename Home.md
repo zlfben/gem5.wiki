@@ -1,1 +1,0 @@
-Welcome to gem5-NVP wiki!
