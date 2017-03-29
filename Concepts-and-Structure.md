@@ -213,7 +213,9 @@ void SimpleEnergySM::update(double _energy)
 The derived class of the state machine is called "SimpleEnergySM" in code.
 
 <a name="Energy-Management-Module-Harvesting-Module"/>
+
 ### Harvesting Module
+
 Real-world systems have complicated energy harvest module, which includes voltage transform 
 module, rectification module, etc. Gem5-NVP does not care those complex part of energy flow. 
 It only receives energy profile which contains power amplitude at discrete time. The harvesting 
