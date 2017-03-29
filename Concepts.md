@@ -8,22 +8,22 @@ and finally be able to use gem5-NVP to simulate energy-aware systems.
 
 # Contents
 * <a href="#Energy-Objects">Energy Objects</a>
- * <a href="#Energy-Objects-Members">Members</a>
- * <a href="#Energy-Objects-Interfaces">Interfaces</a>
+  * <a href="#Energy-Objects-Members">Members</a>
+  * <a href="#Energy-Objects-Interfaces">Interfaces</a>
 * <a href="#Energy-Ports">Energy Ports</a>
- * <a href="#Energy-Ports-Types-of-Energy-Ports">Types of Energy Ports</a>
- * <a href="#Energy-Ports-Messages-Delivered-by-Energy-Port">Messages Delivered by Energy Port</a>
- * <a href="#Energy-Ports-How-to-Connect-Energy-Ports">How to Connect Energy Ports?</a>
+  * <a href="#Energy-Ports-Types-of-Energy-Ports">Types of Energy Ports</a>
+  * <a href="#Energy-Ports-Messages-Delivered-by-Energy-Port">Messages Delivered by Energy Port</a>
+  * <a href="#Energy-Ports-How-to-Connect-Energy-Ports">How to Connect Energy Ports?</a>
 * <a href="#Energy-Management-Module">Energy Management Module</a>
- * <a href="#Energy-Management-Module-Members-and-Interfaces">Members and Interfaces</a>
- * <a href="#Energy-Management-Module-State-Machine">State Machine</a>
- * <a href="#Energy-Management-Module-Harvesting-Module">Harvest Module</a>
- * <a href="#Energy-Management-Module-Python-Interfaces">Python Interfaces</a>
+  * <a href="#Energy-Management-Module-Members-and-Interfaces">Members and Interfaces</a>
+  * <a href="#Energy-Management-Module-State-Machine">State Machine</a>
+  * <a href="#Energy-Management-Module-Harvesting-Module">Harvest Module</a>
+  * <a href="#Energy-Management-Module-Python-Interfaces">Python Interfaces</a>
 * <a href="#Other-Concepts">Other Concepts</a>
- * <a href="#Other-Concepts-Energy-Events">Energy Events</a>
- * <a href="#Other-Concepts-Energy-Profile">Energy Profile</a>
- * <a href="#Other-Concepts-Debug-Flags">Debug Flags</a>
- * <a href="#Other-Concepts-Statisitcs-and-Traces">Statistics and Traces</a>
+  * <a href="#Other-Concepts-Energy-Events">Energy Events</a>
+  * <a href="#Other-Concepts-Energy-Profile">Energy Profile</a>
+  * <a href="#Other-Concepts-Debug-Flags">Debug Flags</a>
+  * <a href="#Other-Concepts-Statisitcs-and-Traces">Statistics and Traces</a>
 * <a href="#Further-Reading">Further Reading</a>
 
 <a name="Energy-Objects"/>
