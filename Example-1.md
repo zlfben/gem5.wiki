@@ -13,6 +13,23 @@ In this simulation, we assume that the micro processor works at 1MHz with a 160u
 
 We need to create a two-threshold energy state machine mentioned above. All instances of energy state machine in gem5-NVP is derived from BaseEnergySM. Gem5-NVP uses SimpleEnergySM as its default state machine, and that state machine cannot meet our demand in this case. Therefore, we are going to derive another state machine class and override "update" method to achieve a two-thres behavior.
 
+### Python Side
+Each SimObject has a corresponding class on the python side, and so does our state machine class. On the python side, we need to inherit all the parameters from BaseEnergySM class, and add two parameters named "thres_low" and "thres_high" furthermore. In this way, we can control the threshold from simulating scripts. Below is the code on python side:
+
+src/engy/TwoThresSM.py
+```python
+from m5.SimObject import SimObject
+from BaseEnergySM import BaseEnergySM
+from m5.params import *
+from m5.proxy import *
+
+class TwoThresSM(BaseEnergySM):
+    type = 'TwoThresSM'
+    cxx_header = "engy/two_thres.hh"
+    thres_high = Param.Float(Parent.thres_high, "high threshold of energy state machine")
+    thres_low = Param.Float(Parent.thres_low, "low threshold of energy state machine")
+```
+
 ### CPP Side
 When creating new SimObject, there are some formality sakes that need to be implemented in order to pass the python parameters to CPP code. We don't need to fully understand those codes, and we should only focus on the critical part. Below is the CPP code for the class:
 
@@ -106,23 +123,6 @@ TwoThresSMParams::create()
 {
     return new TwoThresSM(this);
 }
-```
-
-### Python Side
-Each SimObject has a corresponding class on the python side, and so does our state machine class. On the python side, we need to inherit all the parameters from BaseEnergySM class, and add two parameters named "thres_low" and "thres_high" furthermore. In this way, we can control the threshold from simulating scripts. Below is the code on python side:
-
-src/engy/TwoThresSM.py
-```python
-from m5.SimObject import SimObject
-from BaseEnergySM import BaseEnergySM
-from m5.params import *
-from m5.proxy import *
-
-class TwoThresSM(BaseEnergySM):
-    type = 'TwoThresSM'
-    cxx_header = "engy/two_thres.hh"
-    thres_high = Param.Float(Parent.thres_high, "high threshold of energy state machine")
-thres_low = Param.Float(Parent.thres_low, "low threshold of energy state machine")
 ```
 
 ### SConscript
