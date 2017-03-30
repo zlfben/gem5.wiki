@@ -7,6 +7,7 @@ energy behavior of different modules with interfaces provided by gem5-NVP
 and finally be able to use gem5-NVP to simulate energy-aware systems.
 
 # Contents
+* <a href="#Overview">Overview</a>
 * <a href="#Energy-Objects">Energy Objects</a>
   * <a href="#Energy-Objects-Members">Members</a>
   * <a href="#Energy-Objects-Interfaces">Interfaces</a>
@@ -25,6 +26,26 @@ and finally be able to use gem5-NVP to simulate energy-aware systems.
   * <a href="#Other-Concepts-Debug-Flags">Debug Flags</a>
   * <a href="#Other-Concepts-Statisitcs-and-Traces">Statistics and Traces</a>
 * <a href="#Further-Reading">Further Reading</a>
+
+<a name="Overview"/>
+
+# Overview
+
+This part mainly focus on what is gem5-NVP, what features gem5-NVP has besides those of gem5, and how gem5-NVP achieves these functions.
+
+##### What is gem5-NVP?
+
+Gem5-NVP is a simulating tool based on gem5 simulator. At the very beginning, it is designed to simulate non-volatile systems. However, currently it is proved to have capibility of simulating all kinds of energy-aware behaviors, such as dynamic frequency according to energy remained, multi-level sleep behavior, etc.
+ 
+##### What features gem5-NVP has?
+
+Gem5-NVP provides each SimObject in gem5 the ability to consume energy and give respond to system's energy state changes. It also enables SimObjects to transfer energy to each other through a module called "Energy Port". Moreover, gem5-NVP provides a basic class for energy state controller in real energy-aware systems, named "EnergyMgmt". Users can use the interfaces of it to simulate custom power control behavior.
+
+##### How gem5-NVP achieves these functions?
+
+Gem5-NVP brings a new parent class to gem5's SimObject called "EnergyObject". EnergyObject has energy ports to transfer energy to other EnergyObjects, and also gives some interfaces to SimObject for consuming energy and responsing to energy state changes.
+
+Gem5-NVP introduces a new module (SimObject) in the system, named EnergyMgmt, as the power controller of the whole system. It communicates with other SimObjects through "Energy Ports". EnergyMgmt module handles the state changes of the whole system as well as the way the system harvests energy from external environment.
 
 <a name="Energy-Objects"/>
 
