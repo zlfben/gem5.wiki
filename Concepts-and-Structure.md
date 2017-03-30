@@ -31,11 +31,11 @@ and finally be able to use gem5-NVP to simulate energy-aware systems.
 
 # Overview
 
-This part mainly focus on what is gem5-NVP, what features gem5-NVP has besides those of gem5, and how gem5-NVP achieves these functions.
+This part mainly focuses on what is gem5-NVP, what features gem5-NVP has besides those of gem5, and how gem5-NVP achieves these functions.
 
 ##### What is gem5-NVP?
 
-Gem5-NVP is a simulating tool based on gem5 simulator. At the very beginning, it is designed to simulate non-volatile systems. However, currently it is proved to have capibility of simulating all kinds of energy-aware behaviors, such as dynamic frequency according to energy remained, multi-level sleep behavior, etc.
+Gem5-NVP is a simulating tool based on gem5 simulator. At the very beginning, it is designed to simulate non-volatile systems. However, currently, it is proved to have capability of simulating all kinds of energy-aware behaviors, such as dynamic frequency according to energy remained, multi-level sleep behavior, etc.
  
 ##### What features gem5-NVP has?
 
@@ -43,7 +43,7 @@ Gem5-NVP provides each SimObject in gem5 the ability to consume energy and give 
 
 ##### How gem5-NVP achieves these functions?
 
-Gem5-NVP brings a new parent class to gem5's SimObject called "EnergyObject". EnergyObject has energy ports to transfer energy to other EnergyObjects, and also gives some interfaces to SimObject for consuming energy and responsing to energy state changes.
+Gem5-NVP brings a new parent class to gem5's SimObject called "EnergyObject". EnergyObject has energy ports to transfer energy to other EnergyObjects, and also gives some interfaces to SimObject for consuming energy and responding to energy state changes.
 
 Gem5-NVP introduces a new module (SimObject) in the system, named EnergyMgmt, as the power controller of the whole system. It communicates with other SimObjects through "Energy Ports". EnergyMgmt module handles the state changes of the whole system as well as the way the system harvests energy from external environment.
 
