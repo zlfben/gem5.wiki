@@ -219,15 +219,15 @@ void SimpleEnergySM::update(double _energy)
   msg.val = 0;
 
   if (state == STATE_INIT) {
-  state = STATE_POWERON;
+    state = STATE_POWERON;
   } else if (state == STATE_POWERON && _energy < 0) {
-  state = STATE_POWEROFF;
-  msg.type = MsgType ::POWEROFF;
-  broadcastMsg(msg);
+    state = STATE_POWEROFF;
+    msg.type = MsgType ::POWEROFF;
+    broadcastMsg(msg);
   } else if (state == STATE_POWEROFF && _energy > 0) {
-  state = STATE_POWERON;
-  msg.type = MsgType::POWERON;
-  broadcastMsg(msg);
+    state = STATE_POWERON;
+    msg.type = MsgType::POWERON;
+    broadcastMsg(msg);
   }
 }
 ```
