@@ -16,7 +16,7 @@ We need to create a two-threshold energy state machine mentioned above. All inst
 ### Python Side
 Each SimObject has a corresponding class on the python side, and so does our state machine class. On the python side, we need to inherit all the parameters from BaseEnergySM class, and add two parameters named "thres_low" and "thres_high" furthermore. In this way, we can control the threshold from simulating scripts. Below is the code on python side:
 
-src/engy/TwoThresSM.py
+<b>src/engy/TwoThresSM.py</b>
 ```python
 from m5.SimObject import SimObject
 from BaseEnergySM import BaseEnergySM
@@ -33,7 +33,7 @@ class TwoThresSM(BaseEnergySM):
 ### CPP Side
 When creating new SimObject, there are some formality sakes that need to be implemented in order to pass the python parameters to CPP code. We don't need to fully understand those codes, and we should only focus on the critical part. Below is the CPP code for the class:
 
-src/engy/two_thres.hh
+<b>src/engy/two_thres.hh</b>
 ```CPP
 #ifndef GEM5_TWO_THRES_HH
 #define GEM5_TWO_THRES_HH
@@ -76,7 +76,7 @@ protected:
 #endif //GEM5_TWO_THRES_HH
 ```
 
-src/engy/two_thres.cc
+<b>src/engy/two_thres.cc</b>
 ```CPP
 #include "two_thres.hh"
 #include "debug/EnergyMgmt.hh"
@@ -128,7 +128,7 @@ TwoThresSMParams::create()
 ### SConscript
 Next we should add something to SConscript to tell scons about our changes.
 
-src/engy/SConscript
+<b>src/engy/SConscript</b>
 ```python
 Import('*')
 
@@ -149,7 +149,7 @@ DebugFlag('EnergyMgmt')
 # Implementing the Actions Taken When State Has Changed
 Next we should tell other parts of the system what they should do when the system's state changes. We are using AtomicSimpleCPU in the simulation, and in that CPU module all the processes of the system are triggered by AtomicSimpleCPU::tick() method. Since we don't care on details like how back-up module store the values in SRAM, we can only implement actions of AtomicSimpleCPU in case of state changes. We assume that all the critical data can be properly saved and restored when power-off and power-on occur, so the process of the CPU seems to be "delayed" when the system goes from power-on to power-off. Therefore, the action taken when receiving power-off message is descheduling the "tick" event, the one taken when receiving power-on message is scheduling "tick" event. In the following code, we carefully take restore/back-up time into consider.
 
-src/cpu/simple/atomic.cc
+<b>src/cpu/simple/atomic.cc</b>
 ```CPP
 
 ...
@@ -199,7 +199,7 @@ AtomicSimpleCPU::handleMsg(const EnergyMsg &msg)
 # Changing Simulating Scripts
 Make some changes to simulating scripts, and link our energy state machine to the energy management module. Also, we can add some options to scripts to make simulation easier.
 
-configs/example/se_engy.py
+<b>configs/example/se_engy.py</b>
 ```python
 ...
 system.energy_mgmt = EnergyMgmt(path_energy_profile = options.energy_profile,
@@ -210,7 +210,7 @@ system.energy_mgmt = EnergyMgmt(path_energy_profile = options.energy_profile,
 ...
 ```
 
-configs/common/Options.py
+<b>configs/common/Options.py</b>
 ```python
 ...
 def addEngyOptions(parser):
