@@ -307,3 +307,4 @@ TBD
  - [Another Introduction to Mem System](http://gem5.org/General_Memory_System)
  - [How to Add Your Own SimObject](http://learning.gem5.org/book/part2/helloobject.html)
  - [How to Add Simple MemObject](http://learning.gem5.org/book/part2/memoryobject.html)
+ - [Creating your first SimObject](http://pages.cs.wisc.edu/~david/courses/cs752/Spring2015/gem5-tutorial/part2/simobject.html)
