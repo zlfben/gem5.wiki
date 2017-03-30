@@ -1,20 +1,20 @@
 Example: Simulating a System with Two-Threshold Energy State Machine
 ===
 
-This page will introduce an example on how to simulate a non-volatile system with a two-threshold energy state machine using gem5-NVP. To get the example more simple, we will use AtomicSimpleCPU as the cpu model, and ignore how the back-up module restore the value in the memory system. THU-1010n is the real-world prototype of such system. We will begin by introducing THU-1010n first.
+This page will introduce an example on how to simulate a non-volatile system with a two-threshold energy state machine using gem5-NVP. To get the example more simple, we will use AtomicSimpleCPU as the cpu model, and ignore how the back-up module restores the value in the memory system. THU-1010n is the real-world prototype of such system. We will begin by introducing THU-1010n first.
 
 # Introduction to THU-1010n
 
 THU-1010n is a single-cycle non-volatile MCU prototype fabricated using .13um CMOS-ferroelectric hybrid process. It has 8KB SRAM as memory together with a 1607-bit FeFF non-volatile storage to ensure critical data can be stored in case of lacking power. Below is some properties of THU-1010n.
 
-In this simulation, we assume that the micro processor works at 1MHz with a 160uW active power. At that frequency, the MCU uses 7 cycles to store data and fall into sleep mode, and uses 3 cycles to wake up from sleep. We would simplify the state controller of THU-1010n in this simulation. Two thresholds of energy remained in the capacitor decides when the system will switch from power-off to power-on and from power-on to power-off.
+In this simulation, we assume that the micro processor works at 1MHz with a 160uW active power. At that frequency, the MCU uses 7 cycles to store data and fall into sleep mode and uses 3 cycles to wake up from sleep. We would simplify the state controller of THU-1010n in this simulation. Two thresholds of energy remained in the capacitor decides when the system will switch from power-off to power-on and from power-on to power-off.
 
 # Creating Two-Threshold Energy State Machine
 
 We need to create a two-threshold energy state machine mentioned above. All instances of energy state machine in gem5-NVP is derived from BaseEnergySM. Gem5-NVP uses SimpleEnergySM as its default state machine, and that state machine cannot meet our demand in this case. Therefore, we are going to derive another state machine class and override "update" method to achieve a two-thres behavior.
 
 ### Python Side
-Each SimObject has a corresponding class on the python side, and so does our state machine class. On the python side, we need to inherit all the parameters from BaseEnergySM class, and add two parameters named "thres_low" and "thres_high" furthermore. In this way, we can control the threshold from simulating scripts. Below is the code on python side:
+Each SimObject has a corresponding class on the python side, and so does our state machine class. On the python side, we need to inherit all the parameters from BaseEnergySM class and add two parameters named "thres_low" and "thres_high" furthermore. In this way, we can control the threshold from simulating scripts. Below is the code on python side:
 
 <b>src/engy/TwoThresSM.py</b>
 ```python
@@ -147,7 +147,7 @@ DebugFlag('EnergyMgmt')
 ```
 
 # Implementing the Actions Taken When State Has Changed
-Next we should tell other parts of the system what they should do when the system's state changes. We are using AtomicSimpleCPU in the simulation, and in that CPU module all the processes of the system are triggered by AtomicSimpleCPU::tick() method. Since we don't care on details like how back-up module store the values in SRAM, we can only implement actions of AtomicSimpleCPU in case of state changes. We assume that all the critical data can be properly saved and restored when power-off and power-on occur, so the process of the CPU seems to be "delayed" when the system goes from power-on to power-off. Therefore, the action taken when receiving power-off message is descheduling the "tick" event, the one taken when receiving power-on message is scheduling "tick" event. In the following code, we carefully take restore/back-up time into consider.
+Next, we should tell other parts of the system what they should do when the system's state changes. We are using AtomicSimpleCPU in the simulation, and in that CPU module all the processes of the system are triggered by AtomicSimpleCPU::tick() method. Since we don't care about details like how back-up module store the values in SRAM, we can only implement actions of AtomicSimpleCPU in case of state changes. We assume that all the critical data can be properly saved and restored when power-off and power-on occur, so the process of the CPU seems to be "delayed" when the system goes from power-on to power-off. Therefore, the action taken when receiving power-off message is descheduling the "tick" event, the one taken when receiving power-on message is scheduling "tick" event. In the following code, we carefully take restore/back-up time into consideration.
 
 <b>src/cpu/simple/atomic.cc</b>
 ```CPP
