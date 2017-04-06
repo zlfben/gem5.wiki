@@ -24,7 +24,7 @@ and finally be able to use gem5-NVP to simulate energy-aware systems.
   * <a href="#Other-Concepts-Energy-Events">Energy Events</a>
   * <a href="#Other-Concepts-Energy-Profile">Energy Profile</a>
   * <a href="#Other-Concepts-Debug-Flags">Debug Flags</a>
-  * <a href="#Other-Concepts-Statisitcs-and-Traces">Statistics and Traces</a>
+  * <a href="#Other-Concepts-Statistics-and-Traces">Statistics and Traces</a>
 * <a href="#Further-Reading">Further Reading</a>
 
 <a name="Overview"/>
