@@ -138,7 +138,7 @@ Gem5-NVP has a swig interface in python to connect two SimObjects' energy ports.
 ```python
 import m5.internal.pyobject connectEnergyPorts
 # s1, s2: SimObjects in python.
-connectEnergyPorts(s1.getCCObject(), s2.getCCObject)
+connectEnergyPorts(s1.getCCObject(), s2.getCCObject())
 ```
 The above code connects s1's master port with s2's slave port.
 
