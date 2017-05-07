@@ -8,7 +8,7 @@ them in your own code. Finally there will be some hints for developers to make v
 easy-to-use.
 
 # Introduction
-### What is Virtual Devices?
+### What are Virtual Devices?
 Virtual Devices are devices, just as all the SimObjects in the folder "src/dev". They can interact with the CPU via 
 cross bars. They are MemObjects, and have their own memory address range for the cpu to send information to them and 
 receive information from them. However, they have three aspects that are different from nromal gem5 devices.
@@ -24,7 +24,7 @@ CPU can directly load/save values from the virtual device's addr range.
 Third, virtual devices have methods to deal with energy-aware systems. That is achieved because they do not do actual 
 tasks and are easy to model when it comes to energy events such as power-on and power-off.
 
-### Why is Virtual Devices Useful and Important?
+### Why are Virtual Devices Useful and Important?
 First of all, simulation of devices is one of the most or maybe the most important function of non-volatile simulators, 
 for most non-volatile systems are highly related to devices (sensors). Due to the limitation of power, non-volatile 
 systems are not designed to be computation-intensive, and mostly, they are handling tasks like gathering data from the 
