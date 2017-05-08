@@ -66,7 +66,7 @@ and energy.
 To use virtual devices in our own code, we need to first understand the workflow of virtual device, an abstraction of 
 real devices.
 
-[[images/virtual_devices.jpeg]]
+[[images/virtual_devices.jpg]]
 
 The workflow is described in the figure above. First, the cpu writes the virtual device's control register (in certain 
 addr range) to send a request to the virtual device. The cpu then does other tasks and waits for the device's response. 
@@ -80,7 +80,7 @@ interrupt which the device triggers).
 Because gem5-NVP is a non-volatile simulator, we also need to understand virtual devices' workflow when there are power-ons 
 or power-offs. The figure below shows how a virtual device behaves when there are power failures.
 
-[[images/virtual_devices_power_failures.jpeg]]
+[[images/virtual_devices_power_failures.jpg]]
 
 In the figure we can see that when power fails, all parts of the system except energy management module stops working 
 including the cpu and the virtual device. After power recovers, the cpu will spend some time reset the device, and then 
