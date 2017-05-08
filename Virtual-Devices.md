@@ -4,7 +4,7 @@ This page will introduce a new kind of modules introduced into gem5-NVP, virtual
 and it is introduced into the project for the reason that in most times, NV-processor works with external devices. We 
 need to simulate such behaviors. The document will first tell the motivation to develop virtual devices, and then present 
 the concepts involved in virtual devices. It will also give some instructions on how to config virtual devices and use 
-them in your own code. Finally there will be some hints for developers to make virtual devices more comprehensive and 
+them in your own code. Finally, there will be some hints for developers to make virtual devices more comprehensive and 
 easy-to-use.
 
 # Contents
@@ -18,15 +18,15 @@ easy-to-use.
 # Introduction
 ### What are Virtual Devices?
 Virtual Devices are devices, just as all the SimObjects in the folder "src/dev". They can interact with the CPU via 
-cross bars. They are MemObjects, and have their own memory address range for the cpu to send information to them and 
-receive information from them. However, they have three aspects that are different from nromal gem5 devices.
+cross bars. They are MemObjects and have their own memory address range for the cpu to send information to them and 
+receive information from them. However, they have three aspects that are different from normal gem5 devices.
 
 First, they do not do real tasks. Normal devices handle such real tasks, such as sending packages to network, displaying 
-characters on the screen, write files into hard disk, etc, while virtual devices "pretend" that they are doing tasks but 
-do not actually do anything. They are abstract devices that only simulate common behavior of all real devices.
+characters on the screen, write files into the hard disk, etc, while virtual devices "pretend" that they are doing tasks but 
+do not actually do anything. They are abstract devices that only simulate common behaviors of all real devices.
 
 Second, virtual devices can work in Syscall Emulation (SE) mode in gem5. There are no normal devices in SE mode, and most
-tasks that need help from external environment is done via system calls which are directly sent to host OS. However, the 
+tasks that need help from the external environment is done via system calls which are directly sent to host OS. However, the 
 CPU can directly load/save values from the virtual device's addr range.
 
 Third, virtual devices have methods to deal with energy-aware systems. That is achieved because they do not do actual 
@@ -38,16 +38,16 @@ for most non-volatile systems are highly related to devices (sensors). Due to th
 systems are not designed to be computation-intensive, and mostly, they are handling tasks like gathering data from the 
 environment. That is why NV-simulators must be able to simulate the behavior of devices.
 
-Gem5 already has a large varieties of devices, from PCI devices to keyboard and mouse, so why do we need virtual devices?
+Gem5 already has a large variety of devices, from PCI devices to keyboard and mouse, so why do we need virtual devices?
 There are some reasons for that, and among all of them, the most important reason is that normal devices are too difficult 
 to use in simple scenarios.
 
 In gem5, normal devices can only be used in Full System (FS) mode. That is because that the workflow of normal devices 
-usually involves with a lot of things in the operating system, such as round-robin of threads (for dealing with interrupts),
+usually involves a lot of things in the operating system, such as round-robin of threads (for dealing with interrupts),
 virtual address mapping, etc. However, to use FS mode of gem5 is not easy at most times. It is not necessary for users 
-who only care about behavior of a single device to get an image of linux compatible with gem5's certain ISA, configure 
+who only care about the behavior of a single device to get an image of linux compatible with gem5's certain ISA, configure 
 all the devices for the system, and run the real testbench in that OS. Also, it is very hard to model all the devices when
-it comes to energy behaviors, which adds on more difficulty to use traditional devices of gem5 in a NV-simulator.
+it comes to energy behaviors, which adds more difficulty to use traditional devices of gem5 in an NV-simulator.
 
 Thus, we need a simple device that can be used in SE mode so that we do not to deal with all the complex things in Full 
 System. Virtual devices meet such requirement: users only need to modify their benchmarks slightly to call the virtual 
@@ -70,7 +70,7 @@ real devices.
 
 The workflow is described in the figure above. First, the cpu writes the virtual device's control register (in certain 
 addr range) to send a request to the virtual device. The cpu then does other tasks and waits for the device's response. 
-At the same time the device receives the request and begins working. The device does not bother the cpu until it has 
+At the same time, the device receives the request and begins working. The device does not bother the cpu until it has 
 finished its task, at which time the device triggers an interrupt for the cpu. The cpu uses several cycles in the interrupt
 to deal with the result generated by the device. In the workflow mentioned above, there are three parameters that can 
 change the behavior of the virtual device: delay_set (time that the cpu consumes to set up the device and send a request), 
@@ -82,13 +82,13 @@ or power-offs. The figure below shows how a virtual device behaves when there ar
 
 [[images/virtual_devices_power_failures.jpg]]
 
-In the figure we can see that when power fails, all parts of the system except energy management module stops working 
+In the figure, we can see that when power fails, all parts of the system except energy management module stops working 
 including the cpu and the virtual device. After power recovers, the cpu will spend some time reset the device, and then 
-the device continues to handle the task. Then the device triggers a interrupt, just as the scenario without power failure. 
+the device continues to handle the task. Then the device triggers an interrupt, just as the scenario without power failure. 
 We only model the situation that power failure occurs when the device is working for the reason that if it happens in the 
 middle of an interrupt or when cpu is setting up the device, the behavior of the system will only be related to cpu and 
 memory but not to the device. Two parameters are introduced in this scenario: delay_recover (time that the cpu spend to 
-recover the device after a power failure), delay_remained (time that the device spend after power failure to finish the task 
+recover the device after a power failure), delay_remained (time that the device spends after a power failure to finish the task 
 left). Sometimes the task of the device can be interrupted, which means that the device does not need to re-do the task 
 from the very beginning after a power failure. In that case, delay_remained = delay_self - time_before_poweroff, so
 delay_remained is not pre-determined.
@@ -96,7 +96,7 @@ delay_remained is not pre-determined.
 <a name="Usage"/>
 
 # Usage
-In this part, way of using virtual devices is introduced. Users have to follow the 2 steps below to use a virtual device: 
+In this part, the way of using virtual devices is introduced. Users have to follow the 2 steps below to use a virtual device: 
  - config virtual devices and link them to the xbar in gem5-NVP's simulation script (python)
  - access the virtual device in their own code (most likely in C)
 
@@ -152,7 +152,7 @@ system.mem_ctrl.port = system.membus.master
 
 system.system_port = system.membus.slave
 ```
-Now the virtual device object is set."vdev.cpu" tells the virtual device which cpu it will send interrupt to. "vdev.range" 
+Now the virtual device object is set."vdev.cpu" tells the virtual device which cpu it will send an interrupt to. "vdev.range" 
 tells the corresponding physical address range of the virtual device. Next parameters are the delays mentioned above. 
 If parameter "is_interruptable" is true, the virtual device will ignore the parameter "delay_remained", and calculate the 
 remaining delay by "delay_remained = delay_self - time_before_poweroff" while running.
@@ -231,6 +231,6 @@ int main()
 ### Work Flow
 TBD
 ### Some Ways to Improve Virtual Device
- - Now virtual devices are only supported by atomic cpu. Support for other cpu models need to be developed.
+ - Now virtual devices are only supported by atomic cpu. Support for other cpu models needs to be developed.
  - Interrupts of virtual devices are not really interrupts, which means that the cpu just stops running when an "interrupt" occurs.
  - There are some bugs when there are multiple virtual devices in one system. (What if an interrupt is triggered when there is another interrupt?)
