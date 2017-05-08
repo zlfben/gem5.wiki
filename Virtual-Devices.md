@@ -7,6 +7,14 @@ the concepts involved in virtual devices. It will also give some instructions on
 them in your own code. Finally there will be some hints for developers to make virtual devices more comprehensive and 
 easy-to-use.
 
+# Contents
+* <a href="#Introduction">Introduction</a>
+* <a href="#Concepts">Concepts</a>
+* <a href="#Usage">Usage</a>
+* <a href="#Development">Development</a>
+
+<a name="Introduction"/>
+
 # Introduction
 ### What are Virtual Devices?
 Virtual Devices are devices, just as all the SimObjects in the folder "src/dev". They can interact with the CPU via 
@@ -48,6 +56,8 @@ devices and run them in SE mode.
 To summarize, having virtual devices is very important for NV-simulators, and can simplify the workflow of simulating 
 NV-systems in a very deep degree.
 
+<a name="Concepts"/>
+
 # Concepts
 Virtual devices are designed to imitate the behavior of all types of devices with only a few parameters for users to 
 configure. Since we do not care about what the devices really do, most parameters of virtual devices are related to time 
@@ -82,6 +92,8 @@ recover the device after a power failure), delay_remained (time that the device 
 left). Sometimes the task of the device can be interrupted, which means that the device does not need to re-do the task 
 from the very beginning after a power failure. In that case, delay_remained = delay_self - time_before_poweroff, so
 delay_remained is not pre-determined.
+
+<a name="Usage"/>
 
 # Usage
 In this part, way of using virtual devices is introduced. Users have to follow the 2 steps below to use a virtual device: 
@@ -212,6 +224,9 @@ int main()
 }
 
 ```
+
+<a name="Development"/>
+
 # Development
 ### Work Flow
 TBD
