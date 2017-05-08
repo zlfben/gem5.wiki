@@ -140,7 +140,19 @@ import m5.internal.pyobject connectEnergyPorts
 # s1, s2: SimObjects in python.
 connectEnergyPorts(s1.getCCObject(), s2.getCCObject())
 ```
-The above code connects s1's master port with s2's slave port.
+The above code connects s1's master port with s2's slave port. However, that 
+connecting method is not commonly used, because getCCObject() can only used 
+after all the SimObjects are created. Users are more likely to connect energy 
+ports in the script, when SimObjects are not created. 
+
+The most common way is very easy-to-use. Each EnergyObject (aka SimObject) has 
+a member called s_energy_port and a member called m_energy_port (slave energy 
+port and master energy port). Users can connect them simply using "=". For 
+example, if you want the cpu to be under the control of EnergyMgmt module, you 
+can use:
+```python
+cpu.s_energy_port = mgmt.m_energy_port
+```
 
 <a name="Energy-Management-Module"/>
 
