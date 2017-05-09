@@ -37,11 +37,11 @@ This part mainly focuses on what is gem5-NVP, what features gem5-NVP has besides
 
 Gem5-NVP is a simulating tool based on gem5 simulator. At the very beginning, it is designed to simulate non-volatile systems. However, currently, it is proved to have capability of simulating all kinds of energy-aware behaviors, such as dynamic frequency according to energy remained, multi-level sleep behavior, etc.
  
-##### What features gem5-NVP has?
+##### What features does gem5-NVP have?
 
 Gem5-NVP provides each SimObject in gem5 the ability to consume energy and give respond to system's energy state changes. It also enables SimObjects to transfer energy to each other through a module called "Energy Port". Moreover, gem5-NVP provides a basic class for energy state controller in real energy-aware systems, named "EnergyMgmt". Users can use the interfaces of it to simulate custom power control behavior.
 
-##### How gem5-NVP achieves these functions?
+##### How does gem5-NVP achieve these functions?
 
 Gem5-NVP brings a new parent class to gem5's SimObject called "EnergyObject". EnergyObject has energy ports to transfer energy to other EnergyObjects, and also gives some interfaces to SimObject for consuming energy and responding to energy state changes.
 
